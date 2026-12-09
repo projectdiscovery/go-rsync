@@ -1,4 +1,4 @@
-module github.com/Mzack9999/go-rsync
+module github.com/projectdiscovery/go-rsync
 
 go 1.24.0
 
