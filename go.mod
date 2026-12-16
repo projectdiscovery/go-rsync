@@ -1,6 +1,6 @@
 module github.com/projectdiscovery/go-rsync
 
-go 1.24.0
+go 1.25
 
 require (
 	github.com/kaiakz/ubuffer v0.0.0-20200803053910-dd1083087166
@@ -21,7 +21,7 @@ require (
 	github.com/gaissmai/bart v0.23.1 // indirect
 	github.com/golang/snappy v0.0.4 // indirect
 	github.com/gorilla/css v1.0.1 // indirect
-	github.com/klauspost/compress v1.17.11 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/microcosm-cc/bluemonday v1.0.27 // indirect
 	github.com/miekg/dns v1.1.62 // indirect
