@@ -211,47 +211,9 @@ func SocketClient(storage FS, address string, module string, path string, opts .
 	}, nil
 }
 
-// Connect to sshd, and start a rsync server on remote
-func SSHClient(storage FS, address string, module string, path string, _ map[string]string) (SendReceiver, error) {
-	// TODO: build args
-
-	ssh, err := NewSSH(address, "", "", "rsync --server --sender -l -p -r -t")
-	if err != nil {
-		return nil, err
-	}
-	conn := &Conn{
-		Writer:    ssh,
-		Reader:    ssh,
-		Bytespool: make([]byte, 8),
-	}
-
-	// Handshake
-	lver, err := conn.ReadInt()
-	if err != nil {
-		return nil, err
-	}
-
-	rver, err := conn.ReadInt()
-	if err != nil {
-		return nil, err
-	}
-
-	seed, err := conn.ReadInt()
-	if err != nil {
-		return nil, err
-	}
-
-	// TODO: Sender
-
-	return &Receiver{
-		Conn:    conn,
-		Module:  module,
-		Path:    path,
-		Seed:    seed,
-		LVer:    lver,
-		RVer:    rver,
-		Storage: storage,
-	}, nil
+// SSHClient always returns an error: the SSH transport is not implemented.
+func SSHClient(_ FS, _ string, _ string, _ string, _ map[string]string) (SendReceiver, error) {
+	return nil, errSSHNotImplemented
 }
 
 // ListModules connects to an rsync server and returns a list of available modules
